@@ -1,15 +1,9 @@
-media:
-  - name: images
-    label: Images
-    input: assets/images
-    output: /assets/images
 content:
   - name: articles
     label: Legal Insights
     type: collection
     path: posts
     filename: "{primary}.md"
-    format: yaml-frontmatter
     fields:
       - name: title
         label: Article title

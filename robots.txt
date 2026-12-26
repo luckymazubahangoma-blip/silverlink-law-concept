@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://luckymazubahangoma-blip.github.io/silverlink-law-concept/sitemap.xml

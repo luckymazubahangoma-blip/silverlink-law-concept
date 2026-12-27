@@ -282,3 +282,15 @@ body.navigation-open{overflow-x:hidden}
  .primary-nav{transition:none}
  .menu-toggle span{transition:none}
 }
+
+/* Navigation dropdown stays attached to the sticky header at every scroll position. */
+@media(max-width:680px){
+ .primary-nav{position:absolute;top:calc(100% + 1px);left:0;right:0;width:100%;max-height:calc(100dvh - 72px);padding:22px 20px 24px}
+}
+@media(min-width:681px){
+ .primary-nav{max-height:calc(100vh - 110px);overflow:auto}
+}
+.page-hero+.section .practice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.page-hero+.section .practice-card{min-height:390px}
+@media(max-width:900px){.page-hero+.section .practice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.page-hero+.section .practice-grid{grid-template-columns:1fr}}

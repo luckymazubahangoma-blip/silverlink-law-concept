@@ -1,4 +1,4 @@
-/* Shared site components, responsive navigation and contact modal. */
+/* Shared components, accessible site navigation and concept interactions. */
 (function () {
   "use strict";
   const loadFragment = async (id, path) => {
@@ -15,24 +15,39 @@
   };
   const init = () => {
     const current = location.pathname.split("/").pop() || "index.html";
-    document.querySelectorAll(".primary-nav a").forEach((a) => {
+    document.querySelectorAll(".primary-nav a.nav-link").forEach((a) => {
       if (a.getAttribute("href") === current) a.setAttribute("aria-current", "page");
     });
     const toggle = document.querySelector(".menu-toggle");
     const nav = document.querySelector(".primary-nav");
     if (toggle && nav) {
-      const closeNav = () => {
+      const closeNav = (restoreFocus = false) => {
+        nav.hidden = true;
         nav.classList.remove("is-open");
         toggle.setAttribute("aria-expanded", "false");
         toggle.setAttribute("aria-label", "Open navigation");
+        toggle.classList.remove("is-active");
+        document.body.classList.remove("navigation-open");
+        if (restoreFocus) toggle.focus();
+      };
+      const openNav = () => {
+        nav.hidden = false;
+        requestAnimationFrame(() => nav.classList.add("is-open"));
+        toggle.setAttribute("aria-expanded", "true");
+        toggle.setAttribute("aria-label", "Close navigation");
+        toggle.classList.add("is-active");
+        document.body.classList.add("navigation-open");
+        const active = nav.querySelector('[aria-current="page"]') || nav.querySelector("a");
+        if (active) active.focus();
       };
       toggle.addEventListener("click", () => {
-        const open = nav.classList.toggle("is-open");
-        toggle.setAttribute("aria-expanded", String(open));
-        toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        toggle.getAttribute("aria-expanded") === "true" ? closeNav() : openNav();
       });
-      nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeNav(); });
+      nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => closeNav()));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !nav.hidden) closeNav(true); });
+      document.addEventListener("click", (e) => {
+        if (!nav.hidden && !nav.contains(e.target) && !toggle.contains(e.target)) closeNav();
+      });
     }
     document.querySelectorAll("[data-current-year]").forEach((n) => n.textContent = String(new Date().getFullYear()));
     const backdrop = document.getElementById("emergency-modal");
